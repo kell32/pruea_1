@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class Pantalla2 extends StatelessWidget {
   const Pantalla2({super.key});
@@ -7,65 +7,126 @@ class Pantalla2 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar( title: Text("Pantalla2 "),),
-       body:formulario(context),
+      appBar: AppBar(
+        title: const Text("Calculadora de Energía Potencial"),
+        backgroundColor: Colors.orange,
+      ),
+     
+      body: formularioEPG(context),
     );
   }
 }
 
-Widget formulario(context){
- TextEditingController altura= TextEditingController();
- TextEditingController masa = TextEditingController();
 
- return Column(
-  children: [
-    TextField(
-        controller: altura,
-        decoration: InputDecoration(
-          border: OutlineInputBorder(),
-          label: Text("altura"),
+final TextEditingController masaController = TextEditingController();
+final TextEditingController alturaController = TextEditingController();
+
+
+const double gravedad = 9.8; 
+
+Widget formularioEPG(BuildContext context) {
+  return SingleChildScrollView(
+    padding: const EdgeInsets.all(20.0),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+  
+        TextField(
+          controller: masaController,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
+          decoration: const InputDecoration(
+            border: OutlineInputBorder(),
+            labelText: "Masa (kg)",
+            suffixText: "kg",
+          ),
         ),
-      ),
 
-    Text(""),
+        const SizedBox(height: 15),
 
-    TextField(
-        controller: masa,
-        decoration: InputDecoration(
-          border: OutlineInputBorder(),
-          label: Text("masa"),
-        ),
-      ),
-      Text(""),
-
-
-       Row(
-        children: [ //tratar de alinear 
-          FilledButton.icon(onPressed: ()=>calcular( masa, double.parse(altura.text), context), 
-          label:Text("Calcular"),
-          icon: Icon(Icons.monitor_weight),),
-          
-        ],
-      ),
        
-  ],
+        TextField(
+          controller: alturaController,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
+          decoration: const InputDecoration(
+            border: OutlineInputBorder(),
+            labelText: "Altura (m)",
+            suffixText: "m",
+          ),
+        ),
 
- );
+        const SizedBox(height: 15),
 
+      
+        TextField(
+          readOnly: true, 
+          controller: TextEditingController(text: gravedad.toStringAsFixed(2)),
+          decoration: const InputDecoration(
+            border: OutlineInputBorder(),
+            labelText: "Gravedad (g)",
+            suffixText: "m/s²",
+          ),
+        ),
+
+        const SizedBox(height: 30),
+
+ 
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            FilledButton.icon(
+              onPressed: () => calcularEPG(context),
+              label: const Text("Calcular Energía Potencial"),
+              icon: const Icon(Icons.arrow_upward),
+            ),
+          ],
+        ),
+      ],
+    ),
+  );
 }
 
-void calcular( m, double  altura, context){
-  double masa =double.parse(m.text);
-  double gravedad= 9.8;
-  double pgs= masa*altura*gravedad;
-
-    showDialog(context: context, builder: (context) {
-     return AlertDialog(
-     title: Text("Respuesta"),
-     content: Text("el peso es : ${pgs}"),
-     );
-   },);
 
 
+void calcularEPG(BuildContext context) {
+  final double? masa = double.tryParse(masaController.text);
+  final double? altura = double.tryParse(alturaController.text);
 
+  String tituloResultado = "Resultado del Cálculo";
+  String mensajeResultado = "";
+
+ 
+  if (masa == null || altura == null) {
+    mensajeResultado = "Por favor, complete Masa y Altura con valores numéricos válidos.";
+  } 
+
+  else if (altura == 0) {
+    tituloResultado = "En la Superficie";
+    mensajeResultado = "El objeto está a nivel de referencia (Energía Potencial = 0).";
+  } 
+
+  else {
+
+    final double energiaPotencial = masa * gravedad * altura;
+
+ 
+    mensajeResultado = "La Energía Potencial Gravitatoria (EPG) es:\n${energiaPotencial.toStringAsFixed(2)} Joules (J)";
+  }
+
+  showDialog(
+    context: context,
+    builder: (context) {
+      return AlertDialog(
+        title: Text(tituloResultado),
+        content: Text(mensajeResultado),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Aceptar'),
+          ),
+        ],
+      );
+    },
+  );
 }
