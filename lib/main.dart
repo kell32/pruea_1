@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-// **IMPORTACIONES ORIGINALES (Asegúrate de que estas pantallas existan)**
+
 import 'package:prueba_1/Screens/Screen1.dart';
 import 'package:prueba_1/Screens/Screen2.dart';
 import 'package:prueba_1/Screens/Screen3.dart';
@@ -20,10 +20,7 @@ class MiApp extends StatelessWidget {
   }
 }
 
-// -------------------------------------------------------------
-// FUNCIÓN PARA MOSTRAR EL MODAL DE INFORMACIÓN
-// Se define a nivel superior para ser llamada directamente, manteniendo la estructura.
-// -------------------------------------------------------------
+
 
 void mostrarInfoModal(BuildContext context) {
   showDialog(
@@ -49,7 +46,7 @@ void mostrarInfoModal(BuildContext context) {
         actions: <Widget>[
           TextButton(
             onPressed: () {
-              Navigator.of(context).pop(); // Cierra el modal
+              Navigator.of(context).pop(); 
             },
             child: const Text('Cerrar'),
           ),
@@ -58,10 +55,6 @@ void mostrarInfoModal(BuildContext context) {
     },
   );
 }
-
-// -------------------------------------------------------------
-// CLASE CUERPO (Estructura Original)
-// -------------------------------------------------------------
 
 class Cuerpo extends StatelessWidget {
   const Cuerpo({super.key});
@@ -72,10 +65,10 @@ class Cuerpo extends StatelessWidget {
       appBar: AppBar(
         title: const Text("PRUEBA 1"),
         actions: [
-          // **BOTÓN MODIFICADO PARA DESPLEGAR EL MODAL**
+        
           IconButton(
-            onPressed: () => mostrarInfoModal(context), // Llama a la función del modal
-            icon: const Icon(Icons.info_outline), // Usamos un icono de información
+            onPressed: () => mostrarInfoModal(context), 
+            icon: const Icon(Icons.info_outline), 
             tooltip: 'Ver datos',
           ),
         ],
@@ -85,14 +78,12 @@ class Cuerpo extends StatelessWidget {
   }
 }
 
-// -------------------------------------------------------------
-// WIDGET BOTONES (Estructura Original)
-// -------------------------------------------------------------
+
 
 Widget botones(context) {
   return Column(
     children: [
-      // Botón 1: Navegación a Pantalla1
+     
       ElevatedButton(
         onPressed: () => Navigator.push(
           context,
@@ -101,7 +92,7 @@ Widget botones(context) {
         child: const Text("Pantalla 1"),
       ),
 
-      // Botón 2: Navegación a Pantalla2
+    
       ElevatedButton(
         onPressed: () => Navigator.push(
           context,
@@ -110,7 +101,7 @@ Widget botones(context) {
         child: const Text("Pantalla 2"),
       ),
 
-      // Botón 3: Navegación a Pantalla3
+    
       ElevatedButton(
         onPressed: () => Navigator.push(
           context,
@@ -119,9 +110,9 @@ Widget botones(context) {
         child: const Text("Pantalla 3"),
       ),
       
-      const SizedBox(height: 20), // Espacio entre botones e imagen
+      const SizedBox(height: 20),
 
-      // Imagen
+      
       Image.network(
         "https://images.pexels.com/photos/3052361/pexels-photo-3052361.jpeg",
         width: 300,
